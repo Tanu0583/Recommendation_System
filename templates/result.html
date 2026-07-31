@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recommendations</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📚 Recommended Courses</h1>
+
+    <h3>Category: {{ category }}</h3>
+
+    <h3>Difficulty: {{ difficulty }}</h3>
+
+    <hr>
+
+    {% if courses %}
+
+        {% for course in courses %}
+
+        <div class="card">
+
+            <h2>{{ course[0] }}</h2>
+
+            <p>⭐ Rating : {{ course[1] }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h2>No Courses Found</h2>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+
+</html>
